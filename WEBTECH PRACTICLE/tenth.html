@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Closest Value to 100</title>
+</head>
+<body>
+
+<h2>Find Closest Value to 100</h2>
+
+<input type="number" id="num1" placeholder="Enter first number">
+<input type="number" id="num2" placeholder="Enter second number">
+<button onclick="findClosest()">Check</button>
+
+<p id="result"></p>
+
+<script>
+    function closestTo100(a, b) {
+        let diff1 = Math.abs(100 - a);
+        let diff2 = Math.abs(100 - b);
+
+        if (diff1 < diff2) {
+            return a + " is closer to 100";
+        } else if (diff2 < diff1) {
+            return b + " is closer to 100";
+        } else {
+            return "Both numbers are equally close to 100";
+        }
+    }
+
+    function findClosest() {
+        let n1 = parseInt(document.getElementById("num1").value);
+        let n2 = parseInt(document.getElementById("num2").value);
+
+        if (isNaN(n1) || isNaN(n2)) {
+            document.getElementById("result").innerText =
+                "Please enter valid numbers";
+        } else {
+            document.getElementById("result").innerText =
+                closestTo100(n1, n2);
+        }
+    }
+</script>
+
+</body>
+</html>

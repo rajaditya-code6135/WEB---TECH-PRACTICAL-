@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Duck Number Check</title>
+</head>
+<body>
+
+<script>
+  let num = prompt("Enter a number:"); // Input as string
+  let isDuck = false;
+
+  // Check each digit (skip first digit)
+  for (let i = 1; i < num.length; i++) {
+    if (num[i] === '0') {
+      isDuck = true;
+      break;
+    }
+  }
+
+  // Ensure first digit is not 0
+  if (num[0] === '0') {
+    isDuck = false;
+  }
+
+  if (isDuck) {
+    document.write(num + " is a Duck Number 🦆");
+  } else {
+    document.write(num + " is NOT a Duck Number");
+  }
+</script>
+
+</body>
+</html>
+

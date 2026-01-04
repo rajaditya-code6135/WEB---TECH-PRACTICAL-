@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buzz Number Check</title>
+</head>
+<body>
+
+<h2>Buzz Number Checker</h2>
+
+<input type="number" id="num" placeholder="Enter a number">
+<button onclick="checkNumber()">Check</button>
+
+<p id="result"></p>
+
+<script>
+    function isBuzzNumber(num) {
+        if (num % 7 === 0 || num % 10 === 7) {
+            return "Buzz Number";
+        } else {
+            return "Not a Buzz Number";
+        }
+    }
+
+    function checkNumber() {
+        let number = parseInt(document.getElementById("num").value);
+
+        if (isNaN(number)) {
+            document.getElementById("result").innerText = "Please enter a valid number";
+        } else {
+            document.getElementById("result").innerText =
+                "Result: " + isBuzzNumber(number);
+        }
+    }
+</script>
+
+</body>
+</html>
+

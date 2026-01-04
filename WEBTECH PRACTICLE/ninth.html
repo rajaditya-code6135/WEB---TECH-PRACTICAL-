@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>3-Digit Armstrong Numbers</h2>
+
+<script>
+let num, temp, sum, digit;
+
+for (num = 100; num <= 999; num++) {
+    temp = num;
+    sum = 0;
+
+    while (temp > 0) {
+        digit = temp % 10;
+        sum = sum + (digit * digit * digit);
+        temp = Math.floor(temp / 10);
+    }
+
+    if (sum === num) {
+        console.log(num + " is an Armstrong number");
+    }
+}
+</script>
+
+</body>
+</html>

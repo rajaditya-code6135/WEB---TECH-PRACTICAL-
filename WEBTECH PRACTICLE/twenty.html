@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Object Property Iteration</title>
+</head>
+<body>
+
+<h2>Enter Object Properties</h2>
+
+<input type="text" id="key" placeholder="Enter key">
+<input type="text" id="value" placeholder="Enter value">
+<button onclick="addProperty()">Add Property</button>
+<button onclick="showObject()">Show Object</button>
+
+<pre id="output"></pre>
+
+<script>
+    let userObject = {};
+
+    function addProperty() {
+        let key = document.getElementById("key").value;
+        let value = document.getElementById("value").value;
+
+        if (key === "") {
+            document.getElementById("output").innerText =
+                "Key cannot be empty";
+        } else {
+            userObject[key] = value;
+            document.getElementById("output").innerText =
+                "Property added: " + key + " : " + value;
+        }
+
+        document.getElementById("key").value = "";
+        document.getElementById("value").value = "";
+    }
+
+    function showObject() {
+        let result = "";
+
+        for (let prop in userObject) {
+            result += prop + " : " + userObject[prop] + "\n";
+        }
+
+        document.getElementById("output").innerText =
+            result || "No properties added yet";
+    }
+</script>
+
+</body>
+</html>
+

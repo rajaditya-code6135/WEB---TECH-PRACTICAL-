@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+</head>
+<body>
+
+<h2>Number Guessing Game</h2>
+
+<input type="number" id="guess" placeholder="Enter your guess">
+<button onclick="checkGuess()">Guess</button>
+
+<p id="result"></p>
+
+<script>
+    // Secret number
+    const secretNumber = 7;
+
+    function checkGuess() {
+        let userGuess = parseInt(document.getElementById("guess").value);
+
+        if (isNaN(userGuess)) {
+            document.getElementById("result").innerText =
+                "Please enter a valid number";
+        } else if (userGuess > secretNumber) {
+            document.getElementById("result").innerText =
+                "Too high! Try a smaller number.";
+        } else if (userGuess < secretNumber) {
+            document.getElementById("result").innerText =
+                "Too low! Try a bigger number.";
+        } else {
+            document.getElementById("result").innerText =
+                "🎉 Correct! You guessed the number.";
+        }
+    }
+</script>
+
+</body>
+</html>

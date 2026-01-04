@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Price Calculator</title>
+</head>
+<body>
+
+<h2>Ticket Price Calculator</h2>
+
+<input type="number" id="age" placeholder="Enter your age">
+<button onclick="calculatePrice()">Check Price</button>
+
+<p id="result"></p>
+
+<script>
+    function getTicketPrice(age) {
+        if (age < 12) {
+            return 5;
+        } else if (age < 18) {
+            return 10;
+        } else if (age < 60) {
+            return 20;
+        } else {
+            return 15;
+        }
+    }
+
+    function calculatePrice() {
+        let age = parseInt(document.getElementById("age").value);
+
+        if (isNaN(age) || age < 0) {
+            document.getElementById("result").innerText =
+                "Please enter a valid age";
+        } else {
+            document.getElementById("result").innerText =
+                "Ticket Price: ₹" + getTicketPrice(age);
+        }
+    }
+</script>
+
+</body>
+</html>

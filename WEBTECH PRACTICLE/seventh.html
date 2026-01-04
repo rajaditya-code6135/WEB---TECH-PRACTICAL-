@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Discount Calculator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+}
+
+.container {
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+p {
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Discount Calculator</h2>
+
+    <input type="number" id="price" placeholder="Enter purchase amount">
+    <br>
+    <button onclick="calculateDiscount()">Calculate</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function calculateDiscount() {
+    let price = parseFloat(document.getElementById("price").value);
+    let discount = 0;
+
+    if (price >= 100) {
+        discount = 20;
+    } else if (price >= 50) {
+        discount = 10;
+    } else {
+        discount = 0;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Discount: " + discount;
+}
+</script>
+
+</body>
+</html>
+

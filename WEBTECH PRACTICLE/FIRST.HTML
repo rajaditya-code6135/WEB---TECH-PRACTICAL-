@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Heading One</h1>
+<h1>Another Heading</h1>
+
+<h2>Check Even or Odd</h2>
+
+<p id="result"></p>
+
+<!-- Button 1: Change paragraph text -->
+<button onclick="changeText()">Change Paragraph Text</button>
+
+<!-- Button 2: Change background color -->
+<button onclick="changeBackground()">Change Background Color</button>
+
+<p id="changePara">This text will change when you click the button.</p>
+
+<p id="countH1"></p>
+
+<script>
+    // EVEN / ODD CHECK
+    let num = parseInt(prompt("Enter a number:"));
+
+    if (num % 2 === 0) {
+        document.getElementById("result").innerHTML = num + " is EVEN";
+    } else {
+        document.getElementById("result").innerHTML = num + " is ODD";
+    }
+
+    // BUTTON 1 → Change paragraph text
+    function changeText() {
+        document.getElementById("changePara").innerHTML = 
+            "The paragraph text has been changed!";
+    }
+
+    // BUTTON 2 → Change background color randomly
+    function changeBackground() {
+        let colors = ["yellow", "lightblue", "lightgreen", "pink", "orange"];
+        let randomColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.style.backgroundColor = randomColor;
+    }
+
+    // COUNT TOTAL H1 TAGS
+    let totalH1 = document.getElementsByTagName("h1").length;
+    document.getElementById("countH1").innerHTML =
+        "Total number of <h1> tags: " + totalH1;
+</script>
+
+</body>
+</html>
